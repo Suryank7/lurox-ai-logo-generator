@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import HeadingDescription from "./HeadingDescription";
 import Lookup from "@/app/_data/Lookup";
-// import axios from "axios";
+import axios from "axios";
 import Prompt from "@/app/_data/Prompt";
 import { Loader2Icon } from "lucide-react";
 

@@ -1,4 +1,4 @@
-import { Info } from './_components/info'
+import Info from './_components/Info'
 import React from 'react'
 import LogoList from './_components/LogoList'
 
@@ -11,4 +11,4 @@ function Dashboard() {
   )
 }
 
-export default page
+export default Dashboard

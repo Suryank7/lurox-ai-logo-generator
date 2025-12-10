@@ -1,11 +1,12 @@
 "use client";
 import React, { useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link"; // ✅ Added this
+import Link from "next/link";
 import HeadingDescription from "./HeadingDescription";
 import Lookup from "@/app/_data/Lookup";
 import { Button } from "@/components/ui/button";
 import { SignInButton, useUser } from "@clerk/nextjs";
+import { toast } from "sonner";
 
 function PricingModel({ formData }) {
   const { user } = useUser();
@@ -15,6 +16,11 @@ function PricingModel({ formData }) {
       localStorage.setItem("formData", JSON.stringify(formData));
     }
   }, [formData]);
+
+  const handlePremiumClick = (e) => {
+    e.preventDefault();
+    toast.info("This functionality is currently not available");
+  };
 
   return (
     <div>
@@ -42,11 +48,22 @@ function PricingModel({ formData }) {
               </h2>
             ))}
 
-            {user ? (
+            {pricing.title === "Premium" ? (
+              // Premium button - disabled with popup
+              <Button 
+                className="mt-5" 
+                onClick={handlePremiumClick}
+                variant="outline"
+              >
+                {pricing.button}
+              </Button>
+            ) : user ? (
+              // Free plan - logged in user
               <Link href={"/generate-logo?type=" + pricing.title}>
                 <Button className="mt-5">{pricing.button}</Button>
               </Link>
             ) : (
+              // Free plan - not logged in
               <SignInButton
                 mode="modal"
                 forceRedirectUrl={"/generate-logo?type=" + pricing.title}
