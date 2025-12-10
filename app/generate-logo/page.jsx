@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, Suspense } from "react";
 import axios from "axios";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
@@ -8,7 +8,7 @@ import { doc, setDoc } from "firebase/firestore";
 import { db } from "@/app/configs/FirebaseConfig";
 import { useUser } from "@clerk/nextjs";
 
-function GenerateLogo() {
+function GenerateLogoContent() {
   const { user } = useUser();
   const [formData, setFormData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -211,6 +211,23 @@ function GenerateLogo() {
         </div>
       )}
     </div>
+  );
+}
+
+function GenerateLogo() {
+  return (
+    <Suspense fallback={
+      <div className="flex flex-col items-center justify-center min-h-screen gap-4 p-4">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold">Loading...</h2>
+          <div className="mt-4 animate-spin">
+            <div className="h-8 w-8 border-4 border-primary border-t-transparent rounded-full mx-auto"></div>
+          </div>
+        </div>
+      </div>
+    }>
+      <GenerateLogoContent />
+    </Suspense>
   );
 }
 
